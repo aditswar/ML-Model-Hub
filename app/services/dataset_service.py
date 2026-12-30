@@ -25,3 +25,21 @@ def inspect_dataset(file_path: str) -> dict:
     }
 
     return dataset_info
+
+
+def prepare_data(file_path: str, target_column: str):
+
+    # the dataset
+    df = pd.read_csv(file_path)
+
+    # validates target column
+    if target_column not in df.columns:
+        raise ValueError(
+            f"Target column '{target_column}' does not exist."
+        )
+
+    # separating features and target
+    X = df.drop(columns=[target_column])
+    y = df[target_column]
+
+    return X, y
