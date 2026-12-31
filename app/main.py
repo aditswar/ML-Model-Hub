@@ -16,6 +16,10 @@ UPLOAD_DIR = "uploads"
 
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
+class TargetSelectionRequest(BaseModel):
+    filename: str
+    target_column: str
+
 
 @app.get("/")
 def home():
